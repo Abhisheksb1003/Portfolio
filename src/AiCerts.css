@@ -1,0 +1,39 @@
+.ai-logo {
+  width: 80px;
+  height: 80px;
+  margin: 0 auto 20px;
+  border-radius: 24px;
+  background: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.ai-logo img {
+  width: 48px;
+  height: 48px;
+  object-fit: contain;
+}
+
+#ai-certs .cert-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+/* keeps every button at the bottom of its card */
+#ai-certs .cert-btn {
+  margin-top: auto;
+}
+
+#ai-certs .cert-name {
+  margin-bottom: 20px;
+}
+
+@media (min-width: 769px) {
+  #ai-certs .certs-grid {
+    grid-template-columns: repeat(2, 1fr);
+    max-width: 800px;
+    margin: 0 auto;
+  }
+}

@@ -1,52 +1,35 @@
 import { useEffect, useRef, useState } from 'react';
 import './App.css';
+import AiCerts from './AiCerts';
 
-const NAV_LINKS = ['About', 'Skills', 'Projects', 'Certifications', 'Contact'];
+const NAV_LINKS = ['About', 'Skills', 'Projects', 'Certifications', 'AI-Certs', 'Contact'];
 
 const TIMELINE = [
-  {
-    icon: '🎓', year: '2020 – 2023',
-    title: 'B.E. Computer Science — VTU',
-    desc: 'Graduated with CGPA 8.10 from Visvesvaraya Technological University, Karnataka.',
-  },
-  {
-    icon: '📚', year: '2026',
-    title: 'Full-Stack Web Development Course',
-    desc: 'Intensive certification covering React.js, Node.js, Express.js, PostgreSQL and modern JavaScript (ES6+). Completed February 15, 2026.',
-  },
-  {
-    icon: '🤖', year: '2026',
-    title: 'AI Literacy Certification — Credly',
-    desc: 'Certified in AI foundations, machine learning concepts and AI ethics. Completed May 15, 2026. Verified badge on Credly.',
-  },
-  {
-    icon: '🐍', year: '2023',
-    title: 'Python Programming Certification',
-    desc: 'Advanced Python, data structures, algorithms & real-world application development. Completed September 2023.',
-  },
-  {
-    icon: '💼', year: '2026 – Present',
-    title: 'Frontend Developer — Aspirant League',
-    desc: 'Building and maintaining production-grade React UIs for education & job platforms. Started April 2026.',
-  },
+  { icon: '🎓', year: '2020 – 2023', title: 'B.E. Computer Science — VTU',
+    desc: 'Graduated with CGPA 8.10 from Visvesvaraya Technological University, Karnataka.' },
+  { icon: '📚', year: '2026', title: 'Full-Stack Web Development Course',
+    desc: 'Intensive certification covering React.js, Node.js, Express.js, PostgreSQL and modern JavaScript (ES6+). Completed February 15, 2026.' },
+  { icon: '🤖', year: '2026', title: 'AI Literacy Certification — Credly',
+    desc: 'Certified in AI foundations, machine learning concepts and AI ethics. Completed May 15, 2026. Verified badge on Credly.' },
+  { icon: '🐍', year: '2023', title: 'Python Programming Certification',
+    desc: 'Advanced Python, data structures, algorithms & real-world application development. Completed September 2023.' },
+  { icon: '💼', year: '2026 – Present', title: 'Frontend Developer — Aspirant League',
+    desc: 'Building and maintaining production-grade React UIs for education & job platforms. Started April 2026.' },
 ];
 
 const SKILLS = [
-  { cat: 'Frontend', icon: '🎨', rgb: '100,108,255',   tags: ['React.js', 'Next.js', 'Redux', 'React Router', 'HTML5', 'CSS3', 'Responsive Design'] },
-  { cat: 'Backend',  icon: '⚙️', rgb: '0,255,163',   tags: ['Node.js', 'Express.js', 'REST APIs', 'API Integration'] },
-  { cat: 'Database', icon: '🗄️', rgb: '255,71,87',  tags: ['PostgreSQL', 'SQL', 'Firebase', 'CRUD Ops'] },
-  { cat: 'Languages',icon: '💻', rgb: '0,200,255',  tags: ['JavaScript ES6+', 'Python', 'HTML5', 'CSS3'] },
-  { cat: 'Dev Tools',icon: '🛠️', rgb: '255,159,28',  tags: ['Git / GitHub', 'VS Code', 'Postman', 'Chrome DevTools'] },
-  { cat: 'Core',     icon: '🧠', rgb: '193,105,255',  tags: ['DSA', 'OOP', 'System Design'] },
+  { cat: 'Frontend', icon: '🎨', rgb: '100,108,255', tags: ['React.js', 'Next.js', 'Redux', 'React Router', 'HTML5', 'CSS3', 'Responsive Design'] },
+  { cat: 'Backend', icon: '⚙️', rgb: '0,255,163', tags: ['Node.js', 'Express.js', 'REST APIs', 'API Integration'] },
+  { cat: 'Database', icon: '🗄️', rgb: '255,71,87', tags: ['PostgreSQL', 'SQL', 'Firebase', 'CRUD Ops'] },
+  { cat: 'Languages', icon: '💻', rgb: '0,200,255', tags: ['JavaScript ES6+', 'Python', 'HTML5', 'CSS3'] },
+  { cat: 'Dev Tools', icon: '🛠️', rgb: '255,159,28', tags: ['Git / GitHub', 'VS Code', 'Postman', 'Chrome DevTools'] },
+  { cat: 'Core', icon: '🧠', rgb: '193,105,255', tags: ['DSA', 'OOP', 'System Design'] },
 ];
 
 const PROJECTS = [
   {
-    name: 'Aspirant League Platform',
-    emoji: '🏆', year: '2026 – Present', isLive: true, featured: true,
-    url: 'https://aspirantleague.com',
-    gh: 'https://github.com/Abhisheksb1003',
-    rgb: '100,108,255',
+    name: 'Aspirant League Platform', emoji: '🏆', year: '2026 – Present', isLive: true, featured: true,
+    url: 'https://aspirantleague.com', gh: 'https://github.com/Abhisheksb1003', rgb: '100,108,255',
     stack: ['React.js', 'Node.js', 'PostgreSQL', 'Tailwind'],
     pts: [
       'Education platform serving 10,000+ monthly active users with 99.9% uptime',
@@ -56,11 +39,8 @@ const PROJECTS = [
     ],
   },
   {
-    name: 'Sarkari League Portal',
-    emoji: '🏛️', year: '2026 – Present', isLive: true, featured: false,
-    url: 'https://sarkarileague.com',
-    gh: 'https://github.com/Abhisheksb1003',
-    rgb: '0,255,163',
+    name: 'Sarkari League Portal', emoji: '🏛️', year: '2026 – Present', isLive: true, featured: false,
+    url: 'https://sarkarileague.com', gh: 'https://github.com/Abhisheksb1003', rgb: '0,255,163',
     stack: ['React.js', 'Node.js', 'PostgreSQL', 'React Router'],
     pts: [
       'Job portal with advanced search, filtering & user profile management',
@@ -69,10 +49,8 @@ const PROJECTS = [
     ],
   },
   {
-    name: 'Mail Box App',
-    emoji: '📬', year: '2023 – 2024', isLive: false, featured: false,
-    gh: 'https://github.com/Abhisheksb1003/Mail-box',
-    rgb: '255,71,87',
+    name: 'Mail Box App', emoji: '📬', year: '2023 – 2024', isLive: false, featured: false,
+    gh: 'https://github.com/Abhisheksb1003/Mail-box', rgb: '255,71,87',
     stack: ['React.js', 'Redux', 'Firebase', 'CSS3'],
     pts: [
       'Full-featured email client — compose, inbox, sent & trash folders',
@@ -81,10 +59,8 @@ const PROJECTS = [
     ],
   },
   {
-    name: 'E-Commerce App',
-    emoji: '🛍️', year: '2023 – 2024', isLive: false, featured: false,
-    gh: 'https://github.com/Abhisheksb1003/E-commerce-app',
-    rgb: '0,200,255',
+    name: 'E-Commerce App', emoji: '🛍️', year: '2023 – 2024', isLive: false, featured: false,
+    gh: 'https://github.com/Abhisheksb1003/E-commerce-app', rgb: '0,200,255',
     stack: ['React.js', 'Redux', 'Node.js', 'CSS3'],
     pts: [
       'Full shopping flow — product listing, cart & checkout',
@@ -93,10 +69,8 @@ const PROJECTS = [
     ],
   },
   {
-    name: 'Restaurant Website',
-    emoji: '🍽️', year: '2023 – 2024', isLive: false, featured: false,
-    gh: 'https://github.com/Abhisheksb1003/Restaurant-Website',
-    rgb: '255,159,28',
+    name: 'Restaurant Website', emoji: '🍽️', year: '2023 – 2024', isLive: false, featured: false,
+    gh: 'https://github.com/Abhisheksb1003/Restaurant-Website', rgb: '255,159,28',
     stack: ['HTML5', 'CSS3', 'JavaScript', 'Bootstrap'],
     pts: [
       'Pixel-perfect responsive landing page with menu sections',
@@ -105,10 +79,8 @@ const PROJECTS = [
     ],
   },
   {
-    name: 'Expense Tracker',
-    emoji: '💰', year: '2023 – 2024', isLive: false, featured: false,
-    gh: 'https://github.com/Abhisheksb1003/Expense-tracker-app',
-    rgb: '193,105,255',
+    name: 'Expense Tracker', emoji: '💰', year: '2023 – 2024', isLive: false, featured: false,
+    gh: 'https://github.com/Abhisheksb1003/Expense-tracker-app', rgb: '193,105,255',
     stack: ['React.js', 'Redux', 'Chart.js', 'CSS3'],
     pts: [
       'Track income & expenses with categorized visual charts',
@@ -119,27 +91,15 @@ const PROJECTS = [
 ];
 
 const CERTS = [
-  {
-    icon: '🤖', year: '2026', rgb: '0,255,163',
-    name: 'AI Literacy Certification',
+  { icon: '🤖', year: '2026', rgb: '0,255,163', name: 'AI Literacy Certification',
     desc: 'AI foundations, ML concepts & AI ethics — completed May 15, 2026. Verified badge on Credly.',
-    link: 'https://www.credly.com/badges/4635eb8c-bf53-430c-8804-01fbc25014a2/print',
-    label: 'Verify on Credly ↗',
-  },
-  {
-    icon: '📚', year: '2026', rgb: '100,108,255',
-    name: 'Full-Stack Web Development',
+    link: 'https://www.credly.com/badges/4635eb8c-bf53-430c-8804-01fbc25014a2/print', label: 'Verify on Credly ↗' },
+  { icon: '📚', year: '2026', rgb: '100,108,255', name: 'Full-Stack Web Development',
     desc: 'Comprehensive training in React.js, Node.js, Express.js, PostgreSQL & modern JS. Completed February 15, 2026.',
-    link: 'https://drive.google.com/file/d/1LdSuz9wxLaHNlFGZhs-tZg0i-c_KI4wa/view',
-    label: 'View Certificate ↗',
-  },
-  {
-    icon: '🐍', year: '2023', rgb: '0,200,255',
-    name: 'Python Programming',
+    link: 'https://drive.google.com/file/d/1LdSuz9wxLaHNlFGZhs-tZg0i-c_KI4wa/view', label: 'View Certificate ↗' },
+  { icon: '🐍', year: '2023', rgb: '0,200,255', name: 'Python Programming',
     desc: 'Advanced Python, data structures, algorithms & real-world application development. Completed September 2023.',
-    link: 'https://drive.google.com/file/d/1S-o1h8ot7n-L4cf3YwuCxKS_uvAZG6GO/view',
-    label: 'View Certificate ↗',
-  },
+    link: 'https://drive.google.com/file/d/1S-o1h8ot7n-L4cf3YwuCxKS_uvAZG6GO/view', label: 'View Certificate ↗' },
 ];
 
 const MARQUEE_ITEMS = [
@@ -223,29 +183,25 @@ function Cursor() {
   );
 }
 
+const scrollToId = id => document.getElementById(id)?.scrollIntoView({ behavior: 'smooth' });
+
 function Nav({ scrolled }) {
-  const go = id => {
-    const el = document.getElementById(id);
-    if (el) el.scrollIntoView({ behavior: 'smooth' });
-  };
   return (
     <nav className={`nav${scrolled ? ' scrolled' : ''}`}>
-      <a href="#home" className="nav-logo" onClick={e => { e.preventDefault(); go('home'); }}>
+      <a href="#home" className="nav-logo" onClick={e => { e.preventDefault(); scrollToId('home'); }}>
         Abhishek<span className="dot">.</span>
       </a>
       <ul className="nav-links">
         {NAV_LINKS.map(n => (
           <li key={n}>
             <a href={`#${n.toLowerCase()}`}
-               onClick={e => { e.preventDefault(); go(n.toLowerCase()); }}>
+               onClick={e => { e.preventDefault(); scrollToId(n.toLowerCase()); }}>
               {n}
             </a>
           </li>
         ))}
       </ul>
-      <a href="mailto:abhishekbikkannavar1@gmail.com" className="nav-cta">
-        Hire Me 🚀
-      </a>
+      <a href="mailto:abhishekbikkannavar1@gmail.com" className="nav-cta">Hire Me 🚀</a>
     </nav>
   );
 }
@@ -286,32 +242,25 @@ function Hero() {
           <span className="name-colored">Bikkannavar</span>
         </h1>
 
-        <p className="hero-role">
-          &gt;&nbsp;{role}<span className="blink">_</span>
-        </p>
+        <p className="hero-role">&gt;&nbsp;{role}<span className="blink">_</span></p>
 
         <p className="hero-desc">
-          <strong>Frontend Developer</strong> with <span className="accent">1+ year</span> 
+          <strong>Frontend Developer</strong> with <span className="accent">2 years</span>{' '}
           experience at Aspirant League, Certified in Full-Stack Development &amp; AI Literacy.
         </p>
 
         <div className="hero-btns">
-          <a href="#projects"
-             className="btn-primary"
-             onClick={e => { e.preventDefault(); document.getElementById('projects')?.scrollIntoView({ behavior: 'smooth' }); }}>
+          <a href="#projects" className="btn-primary"
+             onClick={e => { e.preventDefault(); scrollToId('projects'); }}>
             View Projects ↓
           </a>
-          <a href="https://github.com/Abhisheksb1003" target="_blank" rel="noopener noreferrer"
-             className="btn-ghost">
+          <a href="https://github.com/Abhisheksb1003" target="_blank" rel="noopener noreferrer" className="btn-ghost">
             GitHub ↗
           </a>
         </div>
 
         <div className="hero-stats">
-          {[
-            ['20+', 'Projects'],
-            ['1+', 'Yr Exp'],
-          ].map(([n, l]) => (
+          {[['20+', 'Projects'], ['2+', 'Yrs Exp']].map(([n, l]) => (
             <div className="hstat" key={l}>
               <span className="hstat-n">{n}</span>
               <span className="hstat-l">{l}</span>
@@ -326,9 +275,7 @@ function Hero() {
           <div className="hero-geo-ring" />
           <div className="hero-geo-ring" />
         </div>
-        <div className="hero-card-wrap">
-          <CodeCard />
-        </div>
+        <div className="hero-card-wrap"><CodeCard /></div>
         <div className="fchip fchip-1"><span>⚛️</span> React.js</div>
         <div className="fchip fchip-2"><span>🎨</span> UI / UX</div>
         <div className="fchip fchip-3"><span>🤖</span> AI Certified</div>
@@ -376,7 +323,7 @@ function About() {
               {[
                 ['📍', 'Bangalore, India'],
                 ['🎓', 'B.E. CS — VTU (8.10 CGPA)'],
-                ['💼', 'Aspirant League · 1+ yr'],
+                ['💼', 'Aspirant League · 2 yrs'],
                 ['🚀', 'Open to Opportunities'],
               ].map(([ic, txt]) => (
                 <div className="qinfo" key={txt}>
@@ -390,7 +337,7 @@ function About() {
           <div className="about-content reveal-r">
             <p className="about-intro">
               I'm a passionate <strong>Frontend Developer</strong> from Bangalore, India with{' '}
-              <span className="g">1+ year of production experience</span>. I work at{' '}
+              <span className="g">2 years of production experience</span>. I work at{' '}
               <span className="g">Aspirant League</span> where I craft the React interfaces
               that serve thousands of students and job seekers daily.
             </p>
@@ -431,11 +378,8 @@ function Skills() {
 
         <div className="skills-grid">
           {SKILLS.map((s, i) => (
-            <div
-              className="skill-card reveal"
-              key={s.cat}
-              style={{ '--skc': s.rgb, transitionDelay: `${i * 0.07}s` }}
-            >
+            <div className="skill-card reveal" key={s.cat}
+                 style={{ '--skc': s.rgb, transitionDelay: `${i * 0.07}s` }}>
               <div className="sk-icon">{s.icon}</div>
               <div className="sk-name">{s.cat}</div>
               <div className="sk-pills">
@@ -460,11 +404,8 @@ function Projects() {
 
         <div className="projects-grid">
           {PROJECTS.map((p, i) => (
-            <div
-              className={`proj-card reveal${p.featured ? ' featured' : ''}`}
-              key={p.name}
-              style={{ '--pc': p.rgb, transitionDelay: `${i * 0.1}s` }}
-            >
+            <div className={`proj-card reveal${p.featured ? ' featured' : ''}`} key={p.name}
+                 style={{ '--pc': p.rgb, transitionDelay: `${i * 0.1}s` }}>
               <div className="proj-visual">
                 <div className="proj-visual-grid" />
                 <span className="proj-emoji">{p.emoji}</span>
@@ -521,11 +462,8 @@ function Certifications() {
 
         <div className="certs-grid">
           {CERTS.map((c, i) => (
-            <div
-              className="cert-card reveal"
-              key={c.name}
-              style={{ '--cc': c.rgb, transitionDelay: `${i * 0.1}s` }}
-            >
+            <div className="cert-card reveal" key={c.name}
+                 style={{ '--cc': c.rgb, transitionDelay: `${i * 0.1}s` }}>
               <div className="cert-glow-bg" />
               <div className="cert-icon-box">{c.icon}</div>
               <span className="cert-yr">{c.year}</span>
@@ -600,10 +538,7 @@ function Contact() {
               <label className="flbl">MESSAGE</label>
               <textarea className="ftextarea" placeholder="Hi Abhishek, I'd love to discuss..." />
             </div>
-            <a
-              href="mailto:abhishekbikkannavar1@gmail.com?subject=Opportunity from Portfolio"
-              className="btn-send"
-            >
+            <a href="mailto:abhishekbikkannavar1@gmail.com?subject=Opportunity from Portfolio" className="btn-send">
               Send Message ✉️
             </a>
           </div>
@@ -633,6 +568,7 @@ export default function App() {
       <Skills />
       <Projects />
       <Certifications />
+      <AiCerts />
       <Contact />
       <footer className="footer">
         <span className="footer-logo">Abhishek S Bikkannavar<span className="dot">.</span></span>
